@@ -1,0 +1,42 @@
+/* ECHOCRYPT stage: a 1280x720 canvas centred in a deep obsidian page, scaled to fit
+   any desktop window while keeping its aspect ratio. No webfonts, no network. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 620px at 50% 38%, #12203a 0%, #070b14 58%, #03050a 100%);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+  border-radius: 10px;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(56, 189, 248, 0.22),
+    0 0 64px rgba(56, 189, 248, 0.10);
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
